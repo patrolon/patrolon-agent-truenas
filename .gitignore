@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+tmp/
+.data/
+bin/
+*.test
+coverage.out
+graphify-out/
