@@ -1,8 +1,0 @@
-*
-!patrolon-protocol
-!patrolon-agent-truenas/go.mod
-!patrolon-agent-truenas/go.sum
-!patrolon-agent-truenas/src
-!patrolon-agent-truenas/LICENSE
-**/.git
-**/node_modules

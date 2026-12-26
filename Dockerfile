@@ -1,17 +1,11 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-# Build context is the parent folder, because go.mod replaces the protocol
-# module with ../patrolon-protocol:
-#   docker build -f patrolon-agent-truenas/Dockerfile --target agent .
+#   docker build --target agent -t ghcr.io/patrolon/patrolon-agent-truenas:0.0.1 .
 FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 ARG TARGETOS TARGETARCH VERSION=0.0.1
 WORKDIR /work
-COPY patrolon-protocol/ patrolon-protocol/
-COPY patrolon-agent-truenas/go.mod patrolon-agent-truenas/go.sum patrolon-agent-truenas/
-# hadolint ignore=DL3003
-RUN cd patrolon-agent-truenas && GOWORK=off go mod download
-COPY patrolon-agent-truenas/src/ patrolon-agent-truenas/src/
-COPY patrolon-agent-truenas/LICENSE patrolon-agent-truenas/
-WORKDIR /work/patrolon-agent-truenas
+COPY go.mod go.sum LICENSE ./
+RUN GOWORK=off go mod download
+COPY src/ src/
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH GOWORK=off \
     go build -trimpath -ldflags="-s -w -X main.version=$VERSION" -o /out/ ./src/cmd/agent \
     && mkdir /out/data /out/licenses \

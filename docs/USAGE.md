@@ -158,10 +158,8 @@ minutes before trying again.
 
 ## Building the image yourself
 
-With `patrolon-protocol` checked out next to this repository, from their parent
-folder:
+In this repository:
 
 ```sh
-docker build -f patrolon-agent-truenas/Dockerfile \
-  -t ghcr.io/patrolon/patrolon-agent-truenas:latest .
+docker build -t ghcr.io/patrolon/patrolon-agent-truenas:latest .
 ```
