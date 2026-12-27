@@ -125,6 +125,8 @@ of `.env` and prints field names only. More in the **[development guide](https:/
 
 Copyright (C) 2026 Orkun KARAKUŞ
 
+The "Patrolon" name and logo belong to Orkun KARAKUŞ. Derived products must use a different name and logo.
+
 <div align="center">
 <br>
 <sub>🛡️ Patrolon by <a href="https://orkunkarakus.com">Orkun KARAKUŞ</a></sub>
