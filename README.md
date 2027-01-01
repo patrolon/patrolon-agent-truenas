@@ -108,7 +108,7 @@ Image: `ghcr.io/patrolon/patrolon-agent-truenas`. Release images carry an SBOM a
 
 ```sh
 cosign verify ghcr.io/patrolon/patrolon-agent-truenas:0.0.1 \
-  --certificate-identity https://github.com/patrolon/patrolon-agent-truenas/.github/workflows/ci.yml@refs/tags/v0.0.1 \
+  --certificate-identity-regexp '^https://github\.com/patrolon/patrolon-agent-truenas/\.github/workflows/ci\.yml@refs/(heads/main|tags/v.+)$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -118,6 +118,12 @@ cosign verify ghcr.io/patrolon/patrolon-agent-truenas:0.0.1 \
 
 `make dev` starts it; `make probe` checks the TrueNAS methods with the settings
 of `.env` and prints field names only. More in the **[development guide](https://patrolon.dev/docs/en/development.html)**.
+
+## 🏷️ Releasing
+
+Merge a pull request. When it changes what is shipped (`feat`, `fix`, `perf`,
+`refactor`, `revert` or a dependency update), CI releases the next patch version
+of the image and tags it.
 
 ## ⚖️ License
 
